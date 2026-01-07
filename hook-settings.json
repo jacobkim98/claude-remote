@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PermissionRequest": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python c:/GitHub/AI-driven-work/claude-remote/pc/hook.py",
+            "timeout": 60
+          }
+        ]
+      }
+    ]
+  }
+}

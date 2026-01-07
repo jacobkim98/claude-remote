@@ -1,0 +1,41 @@
+name: permission_app
+description: Claude Code Permission Remote App
+
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # WebSocket 연결
+  web_socket_channel: ^2.4.0
+
+  # 로컬 알림
+  flutter_local_notifications: ^18.0.0
+
+  # 화면 유지 (wakelock_plus)
+  wakelock_plus: ^1.2.0
+
+  # SharedPreferences (서버 주소 저장)
+  shared_preferences: ^2.3.0
+
+  # HTTP 요청 (백그라운드 알림 처리용)
+  http: ^1.2.0
+
+  cupertino_icons: ^1.0.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^2.0.0
+
+dependency_overrides:
+  win32: ^5.10.0
+
+flutter:
+  uses-material-design: true
