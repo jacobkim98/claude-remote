@@ -99,7 +99,7 @@ def send_to_mobile(request_id: str, tool_name: str, tool_input: dict):
             data=payload,
             headers={'Content-Type': 'application/json'}
         )
-        with urllib.request.urlopen(req, timeout=58) as response:
+        with urllib.request.urlopen(req, timeout=None) as response:
             result = json.loads(response.read().decode('utf-8'))
             decision = result.get("decision", "deny")
             set_decision(decision)
@@ -167,8 +167,8 @@ def main():
     )
     mobile_thread.start()
 
-    # 응답 대기 (55초)
-    response_event.wait(timeout=55)
+    # 응답 대기 (무한 대기)
+    response_event.wait()
 
     if user_decision == "allow":
         output_allow()

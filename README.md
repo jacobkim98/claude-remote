@@ -33,8 +33,7 @@ pip install -r requirements.txt
         "hooks": [
           {
             "type": "command",
-            "command": "python /your/path/claude-remote/windows/hook_windows.py",
-            "timeout": 60
+            "command": "python /your/path/claude-remote/windows/hook_windows.py"
           }
         ]
       }
@@ -77,8 +76,7 @@ Claude Code 설정 (`~/.claude/settings.json`):
         "hooks": [
           {
             "type": "command",
-            "command": "python /your/path/claude-remote/windows/hook_combined.py",
-            "timeout": 60
+            "command": "python /your/path/claude-remote/windows/hook_combined.py"
           }
         ]
       }
@@ -203,7 +201,6 @@ claude-remote/
 
 - **CLI 전용**: VS Code 확장에서는 hooks가 지원되지 않습니다.
   - VS Code에서 사용하려면 내장 터미널에서 `claude` CLI를 직접 실행하세요.
-- **타임아웃**: 60초 내에 응답하지 않으면 자동 거부됩니다.
 
 ## 문제 해결
 

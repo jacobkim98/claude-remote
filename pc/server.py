@@ -84,13 +84,9 @@ async def send_permission_request(request_id, tool_name, tool_input):
         await connected_app.send(message)
         print(f"[서버] 앱에 알림 전송: {tool_name}")
 
-        try:
-            await asyncio.wait_for(req.event.wait(), timeout=55)
-            print(f"[서버] 응답 받음: {req.response}")
-            return req.response
-        except asyncio.TimeoutError:
-            print("[서버] 응답 타임아웃 - 자동 거부")
-            return "deny"
+        await req.event.wait()
+        print(f"[서버] 응답 받음: {req.response}")
+        return req.response
 
     except Exception as e:
         print(f"[서버] 전송 오류: {e}")
